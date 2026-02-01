@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Father Turtle's Lab</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0f0d;
+            --bg2: #0f1a16;
+            --accent: #2dd4a8;
+            --accent2: #0f9b8e;
+            --accent-dim: rgba(45, 212, 168, 0.15);
+            --text: #e0efe8;
+            --text-dim: #7a9e8e;
+            --card-bg: rgba(15, 26, 22, 0.8);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Particle canvas */
+        #particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 15, 13, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(45, 212, 168, 0.1);
+        }
+
+        nav .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+        }
+
+        nav .links { display: flex; gap: 1.5rem; }
+
+        nav .links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav .links a:hover { color: var(--accent); }
+
+        /* Sections */
+        section {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 5rem;
+        }
+
+        /* CSS Turtle */
+        .turtle-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 2rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .shell {
+            position: absolute;
+            width: 90px;
+            height: 70px;
+            background: var(--accent2);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            top: 25px;
+            left: 15px;
+            box-shadow: 0 0 30px rgba(45, 212, 168, 0.3), inset 0 -10px 20px rgba(0,0,0,0.3);
+        }
+
+        .shell::before {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 45px;
+            border: 2px solid rgba(45, 212, 168, 0.4);
+            border-radius: 50%;
+            top: 8px;
+            left: 15px;
+        }
+
+        .shell-pattern {
+            position: absolute;
+            top: 35px;
+            left: 30px;
+            width: 30px;
+            height: 20px;
+            border: 2px solid rgba(45, 212, 168, 0.3);
+            border-radius: 50%;
+        }
+
+        .head {
+            position: absolute;
+            width: 30px;
+            height: 28px;
+            background: #1a8a6e;
+            border-radius: 50% 70% 50% 40%;
+            top: 30px;
+            left: -5px;
+            box-shadow: 0 0 15px rgba(45, 212, 168, 0.2);
+        }
+
+        .eye {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            top: 8px;
+            left: 6px;
+        }
+
+        .eye::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #0a0f0d;
+            border-radius: 50%;
+            top: 1.5px;
+            left: 1.5px;
+        }
+
+        .leg {
+            position: absolute;
+            width: 18px;
+            height: 12px;
+            background: #1a8a6e;
+            border-radius: 50%;
+        }
+
+        .leg.fl { top: 65px; left: 18px; }
+        .leg.fr { top: 65px; left: 75px; }
+        .leg.bl { top: 75px; left: 28px; }
+        .leg.br { top: 75px; left: 65px; }
+
+        .tail {
+            position: absolute;
+            width: 14px;
+            height: 6px;
+            background: #1a8a6e;
+            border-radius: 0 50% 50% 0;
+            top: 65px;
+            right: 5px;
+            transform: rotate(-20deg);
+        }
+
+        /* Glow ring */
+        .turtle-container::after {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            top: -10px;
+            left: -10px;
+            border: 1px solid rgba(45, 212, 168, 0.15);
+            animation: pulse-ring 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2), #5eead4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .tagline {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--text-dim);
+            max-width: 550px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero .tagline span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: #5eead4;
+            box-shadow: 0 0 25px rgba(45, 212, 168, 0.4);
+        }
+
+        .btn-outline {
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-dim);
+        }
+
+        /* Section headers */
+        .section-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-desc {
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p strong { color: var(--text); }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(45, 212, 168, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(45, 212, 168, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .stat-card .num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-card .label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        /* What I Build */
+        .build-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .build-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(45, 212, 168, 0.08);
+            border-radius: 14px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .build-card:hover {
+            border-color: rgba(45, 212, 168, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .build-card .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--accent-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .build-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .build-card p {
+            color: var(--text-dim);
+            font-size: 0.92rem;
+        }
+
+        /* Tools */
+        .tools-section { text-align: center; }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(45, 212, 168, 0.08);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .tool-card:hover {
+            border-color: rgba(45, 212, 168, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .tool-card.featured {
+            border-color: var(--accent);
+            background: rgba(45, 212, 168, 0.05);
+            box-shadow: 0 0 30px rgba(45, 212, 168, 0.08);
+        }
+
+        .tool-card .tool-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .tool-card .tool-desc {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+
+        .tool-card .badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            background: var(--accent-dim);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.6rem;
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(45, 212, 168, 0.08);
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        footer a { color: var(--accent); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav { padding: 0.8rem 1rem; }
+            nav .links { gap: 1rem; }
+            nav .links a { font-size: 0.8rem; }
+            section { padding: 4rem 1.2rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .hero { min-height: auto; padding-top: 8rem; padding-bottom: 4rem; }
+        }
+
+        @media (max-width: 480px) {
+            nav .links { display: none; }
+            .about-stats { grid-template-columns: 1fr; }
+            .cta-row { flex-direction: column; align-items: center; }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+    <div class="logo">&#x1f422; Father Turtle's Lab</div>
+    <div class="links">
+        <a href="#about">About</a>
+        <a href="#build">Projects</a>
+        <a href="#tools">Tools</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="turtle-container">
+        <div class="head"><div class="eye"></div></div>
+        <div class="shell"><div class="shell-pattern"></div></div>
+        <div class="leg fl"></div>
+        <div class="leg fr"></div>
+        <div class="leg bl"></div>
+        <div class="leg br"></div>
+        <div class="tail"></div>
+    </div>
+    <h1>Father Turtle's Lab</h1>
+    <p class="tagline">Building things slow and steady &mdash; one shell command at a time. Powered by curiosity and <span>Claude Code</span>.</p>
+    <div class="cta-row">
+        <a href="#build" class="btn btn-primary">See What I Build</a>
+        <a href="#tools" class="btn btn-outline">My Toolkit</a>
+    </div>
+</section>
+
+<section id="about" class="reveal">
+    <div class="about-grid">
+        <div class="about-text">
+            <p class="section-label">About</p>
+            <h2 class="section-title">Maker. Tinkerer. Turtle.</h2>
+            <p>I'm a builder who loves turning ideas into working software. From weekend prototypes to full-stack apps, <strong>Father Turtle's Lab</strong> is where experiments come to life.</p>
+            <p>I believe in <strong>shipping fast</strong>, <strong>learning constantly</strong>, and letting <strong>AI amplify</strong> what one person can build. Every project here was built with the help of Claude Code &mdash; because the best tool is the one that makes you faster.</p>
+        </div>
+        <div class="about-stats">
+            <div class="stat-card">
+                <span class="num">&infin;</span>
+                <span class="label">Ideas in the backlog</span>
+            </div>
+            <div class="stat-card">
+                <span class="num">1</span>
+                <span class="label">Turtle at the helm</span>
+            </div>
+            <div class="stat-card">
+                <span class="num">24/7</span>
+                <span class="label">AI pair programmer</span>
+            </div>
+            <div class="stat-card">
+                <span class="num">v0.1</span>
+                <span class="label">Always iterating</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="build" class="reveal">
+    <p class="section-label">What I Build</p>
+    <h2 class="section-title">Projects &amp; Experiments</h2>
+    <p class="section-desc">A mix of tools, apps, and weird ideas that seemed cool at 2 AM. Everything ships.</p>
+    <div class="build-grid">
+        <div class="build-card">
+            <div class="icon">&#x2699;&#xFE0F;</div>
+            <h3>CLI Tools</h3>
+            <p>Command-line utilities that solve real problems. Built fast, documented well, shipped to npm/PyPI.</p>
+        </div>
+        <div class="build-card">
+            <div class="icon">&#x1F310;</div>
+            <h3>Web Apps</h3>
+            <p>Full-stack applications from idea to deployment. APIs, databases, frontends &mdash; the whole stack.</p>
+        </div>
+        <div class="build-card">
+            <div class="icon">&#x1F916;</div>
+            <h3>AI Experiments</h3>
+            <p>Pushing the boundaries of what's possible with LLMs, agents, and AI-assisted development.</p>
+        </div>
+        <div class="build-card">
+            <div class="icon">&#x1F527;</div>
+            <h3>Dev Tools</h3>
+            <p>Automations, scripts, and developer experience improvements. Making workflows smoother.</p>
+        </div>
+    </div>
+</section>
+
+<section id="tools" class="tools-section reveal">
+    <p class="section-label">Toolkit</p>
+    <h2 class="section-title">What Powers the Lab</h2>
+    <p class="section-desc" style="margin-left:auto;margin-right:auto;">The tools and technologies behind every project.</p>
+    <div class="tools-grid">
+        <div class="tool-card featured">
+            <div class="badge">Primary Tool</div>
+            <div class="tool-name">Claude Code</div>
+            <div class="tool-desc">AI pair programmer. The engine behind every build in this lab.</div>
+        </div>
+        <div class="tool-card">
+            <div class="tool-name">Python</div>
+            <div class="tool-desc">Scripting, APIs, data wrangling</div>
+        </div>
+        <div class="tool-card">
+            <div class="tool-name">JavaScript / TS</div>
+            <div class="tool-desc">Web apps, Node.js, React</div>
+        </div>
+        <div class="tool-card">
+            <div class="tool-name">Git &amp; GitHub</div>
+            <div class="tool-desc">Version control, CI/CD, collaboration</div>
+        </div>
+        <div class="tool-card">
+            <div class="tool-name">Docker</div>
+            <div class="tool-desc">Containerized deployments</div>
+        </div>
+        <div class="tool-card">
+            <div class="tool-name">Linux / Bash</div>
+            <div class="tool-desc">Servers, automation, scripting</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Father Turtle's Lab &middot; Built with <a href="https://claude.ai/claude-code" target="_blank">Claude Code</a> &middot; Slow and steady wins the race.</p>
+</footer>
+
+<script>
+// Particles
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+const COUNT = 60;
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+for (let i = 0; i < COUNT; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.5,
+        dx: (Math.random() - 0.5) * 0.4,
+        dy: (Math.random() - 0.5) * 0.4,
+        o: Math.random() * 0.4 + 0.1
+    });
+}
+
+function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(45, 212, 168, ${p.o})`;
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+    requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
