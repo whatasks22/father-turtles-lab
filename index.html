@@ -13,6 +13,7 @@
             --accent: #2dd4a8;
             --accent2: #0f9b8e;
             --accent-dim: rgba(45, 212, 168, 0.15);
+            --warm: #f0c27a;
             --text: #e0efe8;
             --text-dim: #7a9e8e;
             --card-bg: rgba(15, 26, 22, 0.8);
@@ -24,11 +25,10 @@
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.7;
             overflow-x: hidden;
         }
 
-        /* Particle canvas */
         #particles {
             position: fixed;
             top: 0; left: 0;
@@ -37,7 +37,6 @@
             pointer-events: none;
         }
 
-        /* Nav */
         nav {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -55,7 +54,6 @@
             font-size: 1.2rem;
             font-weight: 700;
             color: var(--accent);
-            letter-spacing: -0.5px;
         }
 
         nav .links { display: flex; gap: 1.5rem; }
@@ -69,11 +67,10 @@
 
         nav .links a:hover { color: var(--accent); }
 
-        /* Sections */
         section {
             position: relative;
             z-index: 1;
-            max-width: 1100px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 6rem 2rem;
         }
@@ -105,72 +102,59 @@
 
         .shell {
             position: absolute;
-            width: 90px;
-            height: 70px;
+            width: 90px; height: 70px;
             background: var(--accent2);
             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-            top: 25px;
-            left: 15px;
+            top: 25px; left: 15px;
             box-shadow: 0 0 30px rgba(45, 212, 168, 0.3), inset 0 -10px 20px rgba(0,0,0,0.3);
         }
 
         .shell::before {
             content: '';
             position: absolute;
-            width: 60px;
-            height: 45px;
+            width: 60px; height: 45px;
             border: 2px solid rgba(45, 212, 168, 0.4);
             border-radius: 50%;
-            top: 8px;
-            left: 15px;
+            top: 8px; left: 15px;
         }
 
         .shell-pattern {
             position: absolute;
-            top: 35px;
-            left: 30px;
-            width: 30px;
-            height: 20px;
+            top: 35px; left: 30px;
+            width: 30px; height: 20px;
             border: 2px solid rgba(45, 212, 168, 0.3);
             border-radius: 50%;
         }
 
         .head {
             position: absolute;
-            width: 30px;
-            height: 28px;
+            width: 30px; height: 28px;
             background: #1a8a6e;
             border-radius: 50% 70% 50% 40%;
-            top: 30px;
-            left: -5px;
+            top: 30px; left: -5px;
             box-shadow: 0 0 15px rgba(45, 212, 168, 0.2);
         }
 
         .eye {
             position: absolute;
-            width: 6px;
-            height: 6px;
+            width: 6px; height: 6px;
             background: #fff;
             border-radius: 50%;
-            top: 8px;
-            left: 6px;
+            top: 8px; left: 6px;
         }
 
         .eye::after {
             content: '';
             position: absolute;
-            width: 3px;
-            height: 3px;
+            width: 3px; height: 3px;
             background: #0a0f0d;
             border-radius: 50%;
-            top: 1.5px;
-            left: 1.5px;
+            top: 1.5px; left: 1.5px;
         }
 
         .leg {
             position: absolute;
-            width: 18px;
-            height: 12px;
+            width: 18px; height: 12px;
             background: #1a8a6e;
             border-radius: 50%;
         }
@@ -182,24 +166,19 @@
 
         .tail {
             position: absolute;
-            width: 14px;
-            height: 6px;
+            width: 14px; height: 6px;
             background: #1a8a6e;
             border-radius: 0 50% 50% 0;
-            top: 65px;
-            right: 5px;
+            top: 65px; right: 5px;
             transform: rotate(-20deg);
         }
 
-        /* Glow ring */
         .turtle-container::after {
             content: '';
             position: absolute;
-            width: 140px;
-            height: 140px;
+            width: 140px; height: 140px;
             border-radius: 50%;
-            top: -10px;
-            left: -10px;
+            top: -10px; left: -10px;
             border: 1px solid rgba(45, 212, 168, 0.15);
             animation: pulse-ring 3s ease-in-out infinite;
         }
@@ -221,9 +200,9 @@
         }
 
         .hero .tagline {
-            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-size: clamp(1.05rem, 2.5vw, 1.35rem);
             color: var(--text-dim);
-            max-width: 550px;
+            max-width: 560px;
             margin-bottom: 2.5rem;
         }
 
@@ -278,71 +257,136 @@
         .section-title {
             font-size: clamp(1.8rem, 4vw, 2.5rem);
             font-weight: 700;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
 
         .section-desc {
             color: var(--text-dim);
-            max-width: 600px;
+            max-width: 620px;
             margin-bottom: 3rem;
+            font-size: 1.05rem;
         }
 
-        /* About */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
+        /* Philosophy — the "I don't code" manifesto */
+        .philosophy {
+            text-align: center;
         }
 
-        .about-text p {
+        .manifesto {
+            background: var(--card-bg);
+            border: 1px solid rgba(45, 212, 168, 0.12);
+            border-radius: 16px;
+            padding: 3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .manifesto::before {
+            content: '\201C';
+            position: absolute;
+            top: -10px;
+            left: 24px;
+            font-size: 5rem;
+            color: var(--accent);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .manifesto p {
+            font-size: 1.15rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .manifesto p:last-child { margin-bottom: 0; }
+
+        .manifesto strong { color: var(--accent); }
+
+        .manifesto .sig {
+            text-align: right;
             color: var(--text-dim);
+            font-style: italic;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* How It Works — the creative process */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            counter-reset: step;
+        }
+
+        .process-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(45, 212, 168, 0.08);
+            border-radius: 14px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            counter-increment: step;
+            position: relative;
+        }
+
+        .process-card:hover {
+            border-color: rgba(45, 212, 168, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .process-card .step-num {
+            display: inline-block;
+            width: 40px; height: 40px;
+            line-height: 40px;
+            border-radius: 50%;
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1.1rem;
             margin-bottom: 1rem;
         }
 
-        .about-text p strong { color: var(--text); }
-
-        .about-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-        }
-
-        .stat-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(45, 212, 168, 0.1);
-            border-radius: 12px;
-            padding: 1.5rem;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .stat-card:hover {
-            border-color: var(--accent);
-            box-shadow: 0 0 20px rgba(45, 212, 168, 0.1);
-            transform: translateY(-3px);
-        }
-
-        .stat-card .num {
+        .process-card .step-icon {
             font-size: 2rem;
-            font-weight: 800;
-            color: var(--accent);
+            margin-bottom: 0.8rem;
             display: block;
         }
 
-        .stat-card .label {
-            font-size: 0.85rem;
-            color: var(--text-dim);
+        .process-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
         }
 
-        /* What I Build */
-        .build-grid {
+        .process-card p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Arrow connectors between steps (desktop) */
+        .process-card + .process-card::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 50%;
+            width: 1.5rem;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent));
+            opacity: 0.3;
+        }
+
+        /* What I Create */
+        .create-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
         }
 
-        .build-card {
+        .create-card {
             background: var(--card-bg);
             border: 1px solid rgba(45, 212, 168, 0.08);
             border-radius: 14px;
@@ -350,86 +394,86 @@
             transition: all 0.3s;
         }
 
-        .build-card:hover {
+        .create-card:hover {
             border-color: rgba(45, 212, 168, 0.3);
             transform: translateY(-4px);
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
         }
 
-        .build-card .icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: var(--accent-dim);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            margin-bottom: 1.2rem;
+        .create-card .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            display: block;
         }
 
-        .build-card h3 {
+        .create-card h3 {
             font-size: 1.15rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
         }
 
-        .build-card p {
+        .create-card p {
             color: var(--text-dim);
             font-size: 0.92rem;
         }
 
-        /* Tools */
-        .tools-section { text-align: center; }
+        /* Secret Weapon */
+        .weapon-section { text-align: center; }
 
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.2rem;
-            margin-top: 2rem;
-        }
-
-        .tool-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(45, 212, 168, 0.08);
-            border-radius: 12px;
-            padding: 1.5rem 1rem;
+        .weapon-card {
+            background: rgba(45, 212, 168, 0.04);
+            border: 1.5px solid var(--accent);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: 0 0 50px rgba(45, 212, 168, 0.06);
             transition: all 0.3s;
         }
 
-        .tool-card:hover {
-            border-color: rgba(45, 212, 168, 0.25);
-            transform: translateY(-2px);
+        .weapon-card:hover {
+            box-shadow: 0 0 60px rgba(45, 212, 168, 0.12);
         }
 
-        .tool-card.featured {
-            border-color: var(--accent);
-            background: rgba(45, 212, 168, 0.05);
-            box-shadow: 0 0 30px rgba(45, 212, 168, 0.08);
+        .weapon-card .weapon-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
         }
 
-        .tool-card .tool-name {
-            font-weight: 700;
-            font-size: 1.05rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .tool-card .tool-desc {
-            font-size: 0.82rem;
-            color: var(--text-dim);
-        }
-
-        .tool-card .badge {
-            display: inline-block;
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
+        .weapon-card h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
             color: var(--accent);
-            background: var(--accent-dim);
-            padding: 0.2rem 0.6rem;
-            border-radius: 4px;
-            margin-bottom: 0.6rem;
         }
+
+        .weapon-card .weapon-sub {
+            font-size: 1rem;
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+        }
+
+        .weapon-perks {
+            list-style: none;
+            text-align: left;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .weapon-perks li {
+            padding: 0.5rem 0;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(45, 212, 168, 0.06);
+        }
+
+        .weapon-perks li span {
+            color: var(--accent);
+            margin-right: 0.5rem;
+        }
+
+        .weapon-perks li:last-child { border-bottom: none; }
 
         /* Footer */
         footer {
@@ -451,14 +495,15 @@
             nav .links { gap: 1rem; }
             nav .links a { font-size: 0.8rem; }
             section { padding: 4rem 1.2rem; }
-            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .manifesto { padding: 2rem; }
             .hero { min-height: auto; padding-top: 8rem; padding-bottom: 4rem; }
+            .process-card + .process-card::before { display: none; }
         }
 
         @media (max-width: 480px) {
             nav .links { display: none; }
-            .about-stats { grid-template-columns: 1fr; }
             .cta-row { flex-direction: column; align-items: center; }
+            .weapon-card { padding: 2rem 1.5rem; }
         }
 
         /* Scroll reveal */
@@ -481,9 +526,9 @@
 <nav>
     <div class="logo">&#x1f422; Father Turtle's Lab</div>
     <div class="links">
-        <a href="#about">About</a>
-        <a href="#build">Projects</a>
-        <a href="#tools">Tools</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#process">Process</a>
+        <a href="#creations">Creations</a>
     </div>
 </nav>
 
@@ -498,109 +543,107 @@
         <div class="tail"></div>
     </div>
     <h1>Father Turtle's Lab</h1>
-    <p class="tagline">Building things slow and steady &mdash; one shell command at a time. Powered by curiosity and <span>Claude Code</span>.</p>
+    <p class="tagline">I don't write code. I have ideas &mdash; and I tell <span>Claude Code</span> how to build them.</p>
     <div class="cta-row">
-        <a href="#build" class="btn btn-primary">See What I Build</a>
-        <a href="#tools" class="btn btn-outline">My Toolkit</a>
+        <a href="#creations" class="btn btn-primary">See What I've Made</a>
+        <a href="#philosophy" class="btn btn-outline">My Story</a>
     </div>
 </section>
 
-<section id="about" class="reveal">
-    <div class="about-grid">
-        <div class="about-text">
-            <p class="section-label">About</p>
-            <h2 class="section-title">Maker. Tinkerer. Turtle.</h2>
-            <p>I'm a builder who loves turning ideas into working software. From weekend prototypes to full-stack apps, <strong>Father Turtle's Lab</strong> is where experiments come to life.</p>
-            <p>I believe in <strong>shipping fast</strong>, <strong>learning constantly</strong>, and letting <strong>AI amplify</strong> what one person can build. Every project here was built with the help of Claude Code &mdash; because the best tool is the one that makes you faster.</p>
-        </div>
-        <div class="about-stats">
-            <div class="stat-card">
-                <span class="num">&infin;</span>
-                <span class="label">Ideas in the backlog</span>
-            </div>
-            <div class="stat-card">
-                <span class="num">1</span>
-                <span class="label">Turtle at the helm</span>
-            </div>
-            <div class="stat-card">
-                <span class="num">24/7</span>
-                <span class="label">AI pair programmer</span>
-            </div>
-            <div class="stat-card">
-                <span class="num">v0.1</span>
-                <span class="label">Always iterating</span>
-            </div>
-        </div>
+<section id="philosophy" class="philosophy reveal">
+    <p class="section-label">Philosophy</p>
+    <h2 class="section-title">Ideas First. Always.</h2>
+    <div class="manifesto">
+        <p>I'm not a developer. I never learned to code, and honestly? <strong>I don't need to.</strong></p>
+        <p>I'm the person with a notebook full of ideas, a whiteboard covered in sketches, and a head that won't stop thinking about <strong>"what if?"</strong></p>
+        <p>What changed everything was discovering that AI could be my hands. I bring the vision, the creativity, the "wouldn't it be cool if..." &mdash; and <strong>Claude Code builds it</strong>. Every app, every tool, every weird experiment on this site was created by describing what I wanted and watching it come to life.</p>
+        <p>You don't need to know a programming language. You just need to know <strong>what you want to create.</strong></p>
+        <div class="sig">&mdash; Father Turtle</div>
     </div>
 </section>
 
-<section id="build" class="reveal">
-    <p class="section-label">What I Build</p>
-    <h2 class="section-title">Projects &amp; Experiments</h2>
-    <p class="section-desc">A mix of tools, apps, and weird ideas that seemed cool at 2 AM. Everything ships.</p>
-    <div class="build-grid">
-        <div class="build-card">
-            <div class="icon">&#x2699;&#xFE0F;</div>
-            <h3>CLI Tools</h3>
-            <p>Command-line utilities that solve real problems. Built fast, documented well, shipped to npm/PyPI.</p>
+<section id="process" class="reveal">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title">From Brain to Browser</h2>
+    <p class="section-desc">My creative process is simple. No IDE, no Stack Overflow, no debugging at 3 AM.</p>
+    <div class="process-grid">
+        <div class="process-card">
+            <span class="step-icon">&#x1F4A1;</span>
+            <div class="step-num">1</div>
+            <h3>Get an Idea</h3>
+            <p>It usually hits in the shower, on a walk, or at 2 AM. I jot it down before it escapes.</p>
         </div>
-        <div class="build-card">
-            <div class="icon">&#x1F310;</div>
-            <h3>Web Apps</h3>
-            <p>Full-stack applications from idea to deployment. APIs, databases, frontends &mdash; the whole stack.</p>
+        <div class="process-card">
+            <span class="step-icon">&#x1F5E3;&#xFE0F;</span>
+            <div class="step-num">2</div>
+            <h3>Describe It</h3>
+            <p>I explain what I want to Claude Code in plain English. No jargon. Just vibes and vision.</p>
         </div>
-        <div class="build-card">
-            <div class="icon">&#x1F916;</div>
-            <h3>AI Experiments</h3>
-            <p>Pushing the boundaries of what's possible with LLMs, agents, and AI-assisted development.</p>
+        <div class="process-card">
+            <span class="step-icon">&#x2728;</span>
+            <div class="step-num">3</div>
+            <h3>Watch It Build</h3>
+            <p>Claude writes the code, creates the files, sets things up. I guide and redirect as I go.</p>
         </div>
-        <div class="build-card">
-            <div class="icon">&#x1F527;</div>
-            <h3>Dev Tools</h3>
-            <p>Automations, scripts, and developer experience improvements. Making workflows smoother.</p>
+        <div class="process-card">
+            <span class="step-icon">&#x1F680;</span>
+            <div class="step-num">4</div>
+            <h3>Ship It</h3>
+            <p>If it works and it's cool, it goes live. Perfection is the enemy of launching.</p>
         </div>
     </div>
 </section>
 
-<section id="tools" class="tools-section reveal">
-    <p class="section-label">Toolkit</p>
-    <h2 class="section-title">What Powers the Lab</h2>
-    <p class="section-desc" style="margin-left:auto;margin-right:auto;">The tools and technologies behind every project.</p>
-    <div class="tools-grid">
-        <div class="tool-card featured">
-            <div class="badge">Primary Tool</div>
-            <div class="tool-name">Claude Code</div>
-            <div class="tool-desc">AI pair programmer. The engine behind every build in this lab.</div>
+<section id="creations" class="reveal">
+    <p class="section-label">Creations</p>
+    <h2 class="section-title">Things I've Dreamed Up</h2>
+    <p class="section-desc">Every one of these started as a napkin sketch or a shower thought. None of them required me to learn a single programming language.</p>
+    <div class="create-grid">
+        <div class="create-card">
+            <span class="card-icon">&#x1F310;</span>
+            <h3>Websites &amp; Landing Pages</h3>
+            <p>Like this one. I describe the vibe, the sections, the feel I'm going for &mdash; and it materializes.</p>
         </div>
-        <div class="tool-card">
-            <div class="tool-name">Python</div>
-            <div class="tool-desc">Scripting, APIs, data wrangling</div>
+        <div class="create-card">
+            <span class="card-icon">&#x1F916;</span>
+            <h3>AI-Powered Tools</h3>
+            <p>Custom bots, automations, and smart workflows. I think of what would save me time, then it gets built.</p>
         </div>
-        <div class="tool-card">
-            <div class="tool-name">JavaScript / TS</div>
-            <div class="tool-desc">Web apps, Node.js, React</div>
+        <div class="create-card">
+            <span class="card-icon">&#x1F3A8;</span>
+            <h3>Creative Experiments</h3>
+            <p>Interactive art, weird generators, things that exist purely because I thought "that'd be sick."</p>
         </div>
-        <div class="tool-card">
-            <div class="tool-name">Git &amp; GitHub</div>
-            <div class="tool-desc">Version control, CI/CD, collaboration</div>
+        <div class="create-card">
+            <span class="card-icon">&#x1F4B1;</span>
+            <h3>Business Ideas</h3>
+            <p>MVPs and prototypes for ideas I want to test. From concept to clickable in a conversation.</p>
         </div>
-        <div class="tool-card">
-            <div class="tool-name">Docker</div>
-            <div class="tool-desc">Containerized deployments</div>
-        </div>
-        <div class="tool-card">
-            <div class="tool-name">Linux / Bash</div>
-            <div class="tool-desc">Servers, automation, scripting</div>
-        </div>
+    </div>
+</section>
+
+<section id="weapon" class="weapon-section reveal">
+    <p class="section-label">Secret Weapon</p>
+    <h2 class="section-title">Meet My Builder</h2>
+    <div class="weapon-card">
+        <span class="weapon-icon">&#x1F9E0;</span>
+        <h3>Claude Code</h3>
+        <p class="weapon-sub">The AI that turns my ideas into reality</p>
+        <ul class="weapon-perks">
+            <li><span>&#x2713;</span> I describe it in plain English</li>
+            <li><span>&#x2713;</span> It writes production-ready code</li>
+            <li><span>&#x2713;</span> It handles the technical stuff I don't care about</li>
+            <li><span>&#x2713;</span> I stay focused on the creative vision</li>
+            <li><span>&#x2713;</span> Zero coding knowledge required</li>
+        </ul>
     </div>
 </section>
 
 <footer>
-    <p>&copy; 2026 Father Turtle's Lab &middot; Built with <a href="https://claude.ai/claude-code" target="_blank">Claude Code</a> &middot; Slow and steady wins the race.</p>
+    <p>&copy; 2026 Father Turtle's Lab &middot; Imagined by a creative mind, built by <a href="https://claude.ai/claude-code" target="_blank">Claude Code</a> &middot; Slow and steady wins the race.</p>
 </footer>
 
 <script>
-// Particles
 const canvas = document.getElementById('particles');
 const ctx = canvas.getContext('2d');
 let particles = [];
@@ -640,7 +683,6 @@ function drawParticles() {
 }
 drawParticles();
 
-// Scroll reveal
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
